@@ -294,6 +294,9 @@ class TestIsIPv4Address:
 class TestIsValidCIDR:
     def test_valid(self):
         assert is_valid_cidr("192.168.1.0/24")
+        assert is_valid_cidr("0.0.0.0/0")
+        assert is_valid_cidr("10.0.0.0/1")
+        assert is_valid_cidr("192.168.1.1/32")
 
     @pytest.mark.parametrize(
         "value",
